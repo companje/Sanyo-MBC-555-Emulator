@@ -37,6 +37,12 @@ canvas { display: block; width: 100%; height: 100%; filter: brightness(var(--bri
 .full #monitor { flex: 1 1 0; min-height: 0; aspect-ratio: auto; display: grid; place-items: center; container-type: size; }
 .full canvas { width: min(100cqw, 133.33cqh); height: min(100cqh, 75cqw); }
 .full #keys { justify-content: center; }
+/* full screen: only the picture, with two quiet buttons in the corner */
+.bare .bar { position: absolute; z-index: 6; top: 0; right: 0; padding: 8px; background: none; }
+.bare #title, .bare #b-full, .bare .line { display: none; }
+.bare .bar button { flex: none; padding: 3px 9px; font-size: 12px; background: rgba(40,40,40,.6); opacity: .45; transition: opacity .15s; }
+.bare .bar button:hover, .bare .bar button:focus-visible, .bare .bar button[aria-expanded="true"] { opacity: 1; }
+.bare #settings { top: 42px; border-radius: 6px; }
 </style>
 </head>
 <body>
@@ -111,11 +117,16 @@ $('bright').oninput = () => { bright(); saved('brightness', $('bright').value); 
 
 // the page around it
 const root = document.documentElement, screen = root.requestFullscreen || root.webkitRequestFullscreen, isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
-$('b-close').hidden = !framed;
+const bare = (on) => { // full screen: Close goes back to the page
+  document.documentElement.classList.toggle('bare', on); settings(false);
+  $('b-close').hidden = !framed && !on; $('b-close').textContent = on ? 'Close' : '✕';
+  $('b-close').setAttribute('aria-label', on ? 'Close full screen' : 'Close the emulator');
+};
+bare(false);
 if (!framed) { // on its own: as large as the window
   root.classList.add('full');
   $('b-full').hidden = !screen; // an iPhone cannot
-  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => { $('b-full').textContent = isFull() ? 'Exit full screen' : 'Full screen'; });
+  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => bare(!!isFull()));
 }
 $('b-full').onclick = () => {
   if (framed) tell({ full: !root.classList.contains('full') });
@@ -123,8 +134,8 @@ $('b-full').onclick = () => {
   else screen.call(root);
   focus();
 };
-$('b-close').onclick = () => tell({ close: true });
-window.setFull = (on) => { document.documentElement.classList.toggle('full', on); $('b-full').textContent = on ? 'Exit full screen' : 'Full screen'; };
+$('b-close').onclick = () => { if (root.classList.contains('bare')) $('b-full').click(); else tell({ close: true }); };
+window.setFull = (on) => { document.documentElement.classList.toggle('full', on); bare(on); };
 
 // keyboard
 monitor.addEventListener('keydown', (e) => { if (emu.running && emu.key(e)) e.preventDefault(); });
