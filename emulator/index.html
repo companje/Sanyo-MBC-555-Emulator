@@ -31,7 +31,7 @@ canvas { display: block; width: 100%; height: 100%; filter: brightness(var(--bri
 #keys .wide { min-width: 5rem; }
 #typed { position: absolute; opacity: 0; width: 1px; height: 1px; font-size: 16px; pointer-events: none; }
 @media (max-width: 480px) { .bar strong { flex-basis: 100%; } .bar button { flex: 1 1 auto; } }
-/* over the whole screen: embed.js makes the frame that big */
+/* over the whole screen: embed.js makes the frame that big, or the emulator is a page on its own */
 .full body { background: #000; }
 .full #emu { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 .full #monitor { flex: 1 1 0; min-height: 0; aspect-ratio: auto; display: grid; place-items: center; container-type: size; }
@@ -111,6 +111,7 @@ $('bright').oninput = () => { bright(); saved('brightness', $('bright').value); 
 
 // the page around it
 $('b-full').hidden = $('b-close').hidden = !framed;
+if (!framed) document.documentElement.classList.add('full'); // on its own: as large as the window
 $('b-full').onclick = () => { tell({ full: !document.documentElement.classList.contains('full') }); focus(); };
 $('b-close').onclick = () => tell({ close: true });
 window.setFull = (on) => { document.documentElement.classList.toggle('full', on); $('b-full').textContent = on ? 'Exit full screen' : 'Full screen'; };
