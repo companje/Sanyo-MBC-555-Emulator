@@ -2,9 +2,9 @@
 
 The Sanyo MBC-550/555 (1983/84) in your browser. It is an MS-DOS computer with an 8088 that is not quite IBM-compatible: it has its own video, keyboard and floppy hardware. This emulator is plain JavaScript, without a build step or dependencies.
 
-[![The emulator starts MS-DOS 2.11](msdos.gif)](https://companje.github.io/Sanyo-MBC-555-Emulator/emulator/index.html?disk=../disks/msdos211.img&title=MS-DOS%202.11)
+[![The emulator starts MS-DOS 2.11](msdos.gif)](https://companje.github.io/Sanyo-MBC-555-Emulator/)
 
-This is a recording. **[Start MS-DOS 2.11 in the emulator](https://companje.github.io/Sanyo-MBC-555-Emulator/emulator/index.html?disk=../disks/msdos211.img&title=MS-DOS%202.11)** for the real thing. There is more about the Sanyo on [companje.nl/sanyo](https://companje.nl/sanyo).
+This is a recording. **[Start MS-DOS 2.11 in the emulator](https://companje.github.io/Sanyo-MBC-555-Emulator/)** for the real thing. There is more about the Sanyo on [companje.nl/sanyo](https://companje.nl/sanyo).
 
 ## Run it yourself
 
@@ -16,28 +16,24 @@ Then open http://localhost:8000.
 
 ## On your own page
 
-Copy the `emulator` folder to your site and add this at the end of the page:
+Copy this repository to a folder on your site, for example `sanyo`, and add this at the end of your page:
 
 ```html
-<script src="emulator/embed.js"></script>
+<script src="sanyo/emulator/embed.js"></script>
 ```
 
 A link to a disk image now opens the emulator below the link, and an image with a disk becomes a small running screen:
 
 ```html
-<a href="disks/snake.img">Run SNAKE</a>
-<img data-disk="disks/snake.img" alt="SNAKE" width="240">
+<a href="sanyo/disks/snake.img">Run SNAKE</a>
+<img data-disk="sanyo/disks/snake.img" alt="SNAKE" width="240">
 ```
 
 The disks have to be on the same site as the page. Small screens only run while they are in view, so a page can have many of them.
 
 ### Disks that need MS-DOS
 
-Name a disk with MS-DOS on the script tag, and tell after the disk what to start:
-
-```html
-<script src="emulator/embed.js" data-dos="disks/msdos211.img"></script>
-```
+Tell after the disk what to start. The emulator then boots MS-DOS 2.11 first:
 
 | Link | What it does |
 | --- | --- |
@@ -79,7 +75,7 @@ Not included: the 8087, serial port, printer and joystick. Timing is approximate
 | `emulator/mbc555.js` | the machine around it |
 | `emulator/disk.js` | disk images |
 | `emulator/ui.js` | screen, keyboard and sound in the browser |
-| `emulator/index.html` | one emulator with its buttons |
+| `index.html` | the emulator with its buttons; `index.html?disk=disks/snake.img` starts another disk |
 | `emulator/embed.js` | puts emulators on a page |
 
 ## Credits

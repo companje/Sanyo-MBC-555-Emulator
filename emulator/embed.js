@@ -3,10 +3,11 @@
 //   <img src="disks/snake.img" alt="SNAKE">    becomes a small running screen; click it for the emulator
 // data-disk="…" instead of src="…" keeps the browser from loading the disk as a picture first.
 // With cmd/ctrl-click, or without JavaScript, a link still downloads the disk. The disks have to be on the same site.
-// For disks that need MS-DOS: data-dos="disks/msdos.img" on the script tag, and ?run=, ?basic= or ?swap= after the disk.
+// For disks that need MS-DOS: ?run=, ?basic= or ?swap= after the disk. It starts disks/msdos211.img first, or your own
+// with data-dos="…" on the script tag. The emulator itself is ../index.html.
 (function () {
   var script = document.currentScript, HERE = new URL('.', script.src).href;
-  var DOS = script.dataset.dos ? new URL(script.dataset.dos, location.href).href : '';
+  var DOS = script.dataset.dos ? new URL(script.dataset.dos, location.href).href : HERE + '../disks/msdos211.img';
   var open = null, DISK = /\.(img|hfe)$/i;
 
   function full(on) {
@@ -48,7 +49,7 @@
     close();
     if (again) return; // a second click closes it
     var frame = document.createElement('iframe'), block = from.closest('ul,ol,table,p,h2,h3,h4') || from;
-    frame.src = HERE + 'index.html?disk=' + encodeURIComponent(to.pathname + to.search) + (DOS ? '&dos=' + encodeURIComponent(DOS) : '') + '&title=' + encodeURIComponent(title || decodeURIComponent(to.pathname.split('/').pop()));
+    frame.src = HERE + '../index.html?disk=' + encodeURIComponent(to.pathname + to.search) + '&dos=' + encodeURIComponent(DOS) + '&title=' + encodeURIComponent(title || decodeURIComponent(to.pathname.split('/').pop()));
     frame.title = 'Sanyo MBC-555 emulator';
     frame.allow = 'fullscreen; autoplay';
     open = { link: from, frame: frame, css: 'display:block;clear:both;width:100%;max-width:800px;margin:12px 0;border:0;', height: 'height:600px', on: false };
@@ -75,7 +76,7 @@
         return emu.init();
       }).then(function () {
         var how = ['swap', 'run', 'basic'].filter(function (k) { return to.searchParams.get(k); }).map(function (k) { var o = {}; o[k] = to.searchParams.get(k); return o; })[0];
-        return how && DOS ? emu.launch(DOS, 'MS-DOS', to.href, name, how) : emu.loadUrl(to.href, name);
+        return how ? emu.launch(DOS, 'MS-DOS', to.href, name, how) : emu.loadUrl(to.href, name);
       }).then(function () { emu.paused = !visible; }, function () { label.textContent = name + ': cannot be read'; });
     }
     new IntersectionObserver(function (es) {
