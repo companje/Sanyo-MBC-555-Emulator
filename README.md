@@ -2,11 +2,11 @@
 
 The Sanyo MBC-550/555 (1983/84) in your browser. It is an MS-DOS computer with an 8088 that is not quite IBM-compatible: it has its own video, keyboard and floppy hardware. This emulator is plain JavaScript, without a build step or dependencies.
 
-[![Eight emulators running side by side](screens.gif)](https://companje.nl/sanyo)
+[![Eight emulators running side by side](screens.gif)](https://companje.github.io/Sanyo-MBC-555-Emulator/)
 
-This is a recording. Click it, or go to [companje.nl/sanyo](https://companje.nl/sanyo), for the real thing.
+This is a recording. **[Open the live demo](https://companje.github.io/Sanyo-MBC-555-Emulator/)** for the real thing. There is more about the Sanyo on [companje.nl/sanyo](https://companje.nl/sanyo).
 
-## Try it
+## Run it yourself
 
 The files have to come from a web server, for example:
 
