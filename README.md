@@ -2,7 +2,9 @@
 
 The Sanyo MBC-550/555 (1983/84) in your browser. It is an MS-DOS computer with an 8088 that is not quite IBM-compatible: it has its own video, keyboard and floppy hardware. This emulator is plain JavaScript, without a build step or dependencies.
 
-See it running on [companje.nl/sanyo](https://companje.nl/sanyo).
+[![Eight emulators running side by side](screens.gif)](https://companje.nl/sanyo)
+
+This is a recording. Click it, or go to [companje.nl/sanyo](https://companje.nl/sanyo), for the real thing.
 
 ## Try it
 
@@ -31,10 +33,10 @@ The disks have to be on the same site as the page. Small screens only run while 
 
 ### Disks that need MS-DOS
 
-MS-DOS is not included. If you have a bootable MS-DOS disk for the Sanyo, name it on the script tag, and tell after the disk what to start:
+Name a disk with MS-DOS on the script tag, and tell after the disk what to start:
 
 ```html
-<script src="emulator/embed.js" data-dos="disks/msdos.img"></script>
+<script src="emulator/embed.js" data-dos="disks/msdos211.img"></script>
 ```
 
 | Link | What it does |
@@ -49,6 +51,15 @@ MS-DOS is not included. If you have a bootable MS-DOS disk for the Sanyo, name i
 - `.hfe`: HxC/Gotek images, including odd sector IDs, CRC errors and raw track data, which some copy protections check
 
 You can also drop a disk image on the screen. Hold Shift to put it in drive B:. Changes to a disk are lost when you close the page.
+
+Included in `disks`:
+
+| Disk | |
+| --- | --- |
+| `msdos211.img` | MS-DOS 2.11 with DEBUG, EDLIN and BASIC. Press Enter twice for the date and the time |
+| `msdos125.img` | MS-DOS 1.25, starts in Sanyo BASIC 1.32. Try `PRINT "HELLO"`, or `SYSTEM` to go to MS-DOS |
+| `snake.img` | the snake game I wrote in 1996, ported to the Sanyo. Space to start, W A S D to steer |
+| the others | my experiments in 8088 assembly |
 
 ## Keyboard
 
@@ -76,4 +87,7 @@ Not included: the 8087, serial port, printer and joystick. Timing is approximate
 - Made by Rick Companje, with code written by Claude (AI).
 - Hardware details from the [MAME mbc55x driver](https://github.com/mamedev/mame/blob/master/src/mame/sanyo/mbc55x.cpp) and [John Elliott's notes](https://www.seasip.info/VintagePC/sanyo.html).
 - The drive noise is cut from recordings of my own Sanyo.
-- The boot ROM (`mbc55x-v120.rom`) is by Sanyo.
+
+## License
+
+[MIT](LICENSE), for the code of the emulator. It does not cover the boot ROM (`mbc55x-v120.rom`, by Sanyo) and the software on the MS-DOS disks (by Microsoft and Sanyo).
